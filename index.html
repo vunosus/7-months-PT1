@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Are You Ready?</title>
+    
+    <!-- Importing a playful, fun font from Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Beautiful pink and yellow gradient background */
+            background: linear-gradient(135deg, #000000 0%, #610C04 40%, #4E0707 70%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Cinzel", cinzel;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            max-width: 90%;
+            width: 500px;
+        }
+
+        /* Center Stage Container */
+.center-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 450px;
+    height: 550px;
+}
+
+.center-title {
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-shadow: 2px 4px 8px rgba(224, 60, 131, 0.4);
+    opacity: 0;
+    animation: quickFade 0.5s ease forwards 0.2s;
+}
+
+.btn-secondary {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 0.8rem 2.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background: #ff5376;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 83, 118, 0.4);
+}
+        h1 {
+            color: #420C09;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            text-shadow: 2px 4px 8px rgba(224, 60, 131, 0.4);
+            line-height: 1.3;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            position: relative;
+            min-height: 70px;
+            align-items: center;
+        }
+
+        .btn {
+            font-family: "Fredoka", Pixelify Sans;
+            font-size: 1.6rem;
+            font-weight: 600;
+            padding: 0.8rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Styling for the original Yes button */
+        #yesBtn {
+            background-color: #541E1B;
+            color: #fff;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #541E1B;
+            color: #fff
+            box-shadow: 0 8px 20px rgba(255, 83, 118, 0.4);
+        }
+
+        /* Styling for the trick No button */
+        #noBtn {
+            background-color: #541E1B;
+            color: #fff;
+        }
+
+        /* Class applied via JS when turning into Yes */
+        .transformed-yes {
+            background-color: #fff !important;
+            color: #000000!important;
+            box-shadow: 0 8px 20px rgba(255, 83, 118, 0.4) !important;
+            transform: scale(3.0);
+        }
+
+        /* Changes background to Blue-to-Beige gradient smoothly */
+body.stage2-theme {
+    background: linear-gradient(135deg, #151B54 0%, #79BAEC 50%, #E4D5B4 100%);
+}
+
+/* Helper to hide elements when switching parts */
+.hidden {
+    display: none !important;
+}
+
+/* Stage 2 Text Stylings */
+.stage2-theme h1 {
+    color: #2c3e50;
+    text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.date-text {
+    font-family: "comic sans", comic sans ;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #005EB8;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+/* Quiz Box Layout */
+.quiz-instruction {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.input-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 1rem;
+}
+
+#answerInput {
+    width: 100%;
+    padding: 0.8rem 2.5rem 0.8rem 1.2rem;
+    font-family: "comic sans", comic-sans;
+    font-size: 1.2rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 25px;
+    outline: none;
+    text-align: center;
+}
+
+#feedbackIcon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+}
+
+.error-msg {
+    color: #d90429;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+/* Final appearance of Next button */
+.final-btn {
+    background-color: #9ECAE1;
+    color: darkblue; 
+    margin-top: 1.5rem;
+}
+.stage3-theme .container {
+    width: 900px;
+    max-width: 95%;
+    padding: 2rem;
+}
+
+/* Side-by-side landscape split */
+.stage3-content {
+    display: flex;
+    flex-direction: row; /* Horizontal layout */
+    justify-content: space-around;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+    flex-wrap: nowrap; /* Keeps it strictly landscape */
+}
+
+/* Interaction Area for Plate and Clue */
+.plate-zone {
+    position: relative; 
+    width: 360px; 
+    height: 360px;
+    flex-shrink: 0;
+}
+
+/* The Ceramic Plate Canvas Wrapper */
+.plate-wrapper {
+    position: relative;
+    background: #A9A9A9;
+    border-radius: 50%;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 10px 25px rgba(0,0,0,0.3);
+    border: 8px solid #f1f5f9;
+    z-index: 2;
+    cursor: grab;
+    transition: transform 0.1s ease;
+    user-select: none;
+}
+
+.plate-wrapper.movable { cursor: move; }
+.plate-wrapper:active { cursor: grabbing; }
+
+#paintCanvas {
+    background: #ffffff;
+    border-radius: 50%;
+    cursor: crosshair;
+    display: block;
+}
+
+/* Hidden clue container under the plate */
+.clue-underneath {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Comic sans", sans-serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: #610C04;
+    user-select: none;
+    z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Right Side Control Dashboard */
+.dashboard-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* 7 Paints Toolbar */
+.palette {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.8rem 1.2rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-swatch:hover, .color-swatch.active {
+    transform: scale(1.15);
+    border-color: #2c3e50;
+}
+
+/* Tool Buttons (Eraser & Clear) */
+.tool-btn {
+    font-family: "Fredoka", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border: 2px solid #2c3e50;
+    background: transparent;
+    color: #2c3e50;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tool-btn:hover, .tool-btn.active {
+    background: #2c3e50;
+    color: #fff;
+}
+
+.brush-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1rem;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+#brushSize {
+    cursor: pointer;
+    accent-color: #ff5376;
+}
+
+.done-btn {
+    background-color: #4a7c59;
+    color: white;
+    width: 100%;
+}
+
+/* Side Message & Clue Prompt Box */
+.side-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    animation: popIn 0.5s ease forwards;
+}
+
+.side-message {
+    font-family: "Times New Roman", sans-serif;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+#clueInput {
+    width: 100%;
+    padding: 0.6rem;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 20px;
+    text-align: center;
+    outline: none;
+    margin-bottom: 0.8rem;
+}
+
+#clueInput:focus { 
+    border-color: #ff5376; 
+}
+* {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body.stage4-theme {
+    background: linear-gradient(135deg, #ffafbd 0%, #ffafbd 100%) !important;
+}
+
+/* Modifies the frosted main card container dynamically */
+.stage4-theme .container {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    width: 500px; /* Restores standard width size matching stage 2 */
+}
+
+/* Enhances typography layout elements to display on pink */
+.stage4-theme h1 {
+    color: #4a1525 !important;
+    text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.4) !important;
+}
+
+.stage4-theme .date-text {
+    color: #c74d6e !important;
+    font-family: "Fredoka", sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.stage4-theme .quiz-instruction {
+    color: #4a1525 !important;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Ensures the submit option button fits inside the screen grid box */
+.stage4-submit-btn {
+    background-color: #ff5376 !important;
+    color: white !important;
+    width: 100%;
+    max-width: 320px;
+    padding: 0.8rem 2.5rem !important;
+    font-size: 1.4rem !important;
+    margin-top: 1rem;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+<h1>Lets play a game baby?</h1>
+<div class="button-group">
+    <button class="btn" id="yesBtn" onclick="nextPart()">Yes</button>
+    <button class="btn" id="noBtn" onmouseover="turnToYes()" onclick="turnToYesAndProceed()">No</button>
+</div>
+
+<div class="container hidden" id="stage2">
+    <h1>Remember this date baby?</h1>
+    <p class="date-text">11/13/2025</p>
+    
+    <div class="button-group" id="stage2-initial-btns">
+        <button class="btn" id="yesBtn2" onclick="showQuizBox()">Yes</button>
+    </div>
+
+    <!-- Quiz Prompt Box (Initially hidden) -->
+    <div id="quiz-box" class="hidden">
+        <p class="quiz-instruction">Where did we go?</p>
+        <div class="input-wrapper">
+            <input type="text" id="answerInput" placeholder="Better get it right..." autocomplete="off">
+            <span id="feedbackIcon"></span>
+        </div>
+        <p id="errorMessage" class="error-msg hidden">HOW COULD YOU GET IT WRONG.. 💔</p>
+        <button class="btn" onclick="checkAnswer()">Submit</button>
+    </div>
+
+    <!-- Next Stage Button (Appears only when answer is correct) -->
+    <button id="finalNextBtn" class="btn hidden final-btn" onclick="proceedToNextStage()">Next </button>
+</div>
+
+<div class="container hidden" id="stage3">
+<h1 style="color:#fff; text-shadow: 2px 2px 10px rgba(0,0,0,0.6);" id="stage3Title">LETS PAINT A PLATE AGAIN HEHE!</h1>
+
+<div class="stage3-content">
+    <!-- Interaction Area for Plate and Clue -->
+    <div style="position: relative; width: 356px; height: 356px;">
+        <!-- Secret Clue hidden strictly underneath -->
+        <div class="clue-underneath">07</div>
+        
+        <!-- Interactive Ceramic Plate -->
+        <div class="plate-wrapper" id="plateWrapper">
+            <canvas id="paintCanvas" width="300" height="300"></canvas>
+        </div>
+    </div>
+
+    <!-- Toolkit Controls & Side Pop-ups -->
+    <div class="paint-controls" id="paintControls">
+        <div class="palette">
+            <div class="color-swatch active" style="background-color: #FFC1CC;" data-color="#FFC1CC"></div>
+            <div class="color-swatch" style="background-color: #680C07;" data-color="#680C07"></div>
+            <div class="color-swatch" style="background-color: #ED820E;" data-color="#ED820E"></div>
+            <div class="color-swatch" style="background-color: #F9E076;" data-color="#F9E076"></div>
+            <div class="color-swatch" style="background-color: #0B6623;" data-color="#0B6623"></div>
+            <div class="color-swatch" style="background-color: #0147AB;" data-color="#0147AB"></div>
+            <div class="color-swatch" style="background-color: #BF92E4;" data-color="#BF92E4"></div>
+            <div class="color-swatch" style="background-color: #481F01;" data-color="#481F01"></div>
+            <div class="color-swatch" style="background-color: #000000;" data-color="#000000"></div>
+
+            <button class="tool-btn" id="eraserBtn">Eraser</button>
+            <button class="tool-btn" onclick="clearPlate()">Clear</button>
+        </div>
+
+        <!-- Brush Thickness Slider -->
+        <div class="brush-control" style="margin-top: 1rem;">
+            <span>Size:</span>
+            <input type="range" id="brushSize" min="5" max="50" value="8">
+        </div>
+
+        <button class="btn done-btn" onclick="finishPainting()">You done painting my love?</button>
+    </div>
+
+    <!-- Side Message Box (Initially Hidden) -->
+    <div class="side-box hidden" id="sideMessageBox">
+        <!-- WRITE YOUR CUSTOM MESSAGE HERE -->
+        <p class="side-message">You made something as beautiful as the painting you did on that day. I love you so much my sweet girl, and I'm so grateful that you decided to stay in my life. So please keep choosing that choice baby. Muwah</p>
+        
+        <!-- Input to unlock the code found behind the plate -->
+        <div class="clue-unlock-box hidden" id="clueUnlockBox">
+            <input type="text" id="clueInput" placeholder="Enter hidden code here..." autocomplete="off">
+            <button class="btn final-btn" onclick="checkClue()">Is there more?</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+ // Function to transform 'No' to 'Yes' on desktop hover
+ function turnToYes() {
+        const noBtn = document.getElementById('noBtn');
+        noBtn.textContent = 'Yes';
+        noBtn.classList.add('transformed-yes');
+    }
+
+    // Function for mobile clicks or fast clicks on the 'No' button
+    function turnToYesAndProceed() {
+        turnToYes();
+        // Brief delay so she can see it change to 'Yes' before moving on
+        setTimeout(() => {
+            nextPart();
+        }, 400);
+    }
+
+    // Function to transition from Stage 1 to Stage 2
+    function nextPart() {
+        // Hide the first stage button group and heading
+        document.querySelector('.container > h1').classList.add('hidden');
+        document.querySelector('.container > .button-group').classList.add('hidden');
+        
+        // Change background theme
+        document.body.classList.add('stage2-theme');
+        
+        // Reveal Stage 2
+        document.getElementById('stage2').classList.remove('hidden');
+    }
+
+    // Shows the puzzle text box after she responds "Yes" to the date
+    function showQuizBox() {
+        document.getElementById('stage2-initial-btns').classList.add('hidden');
+        document.getElementById('quiz-box').classList.remove('hidden');
+    }
+
+    // Processes and checks her trivia answer input
+    function checkAnswer() {
+        const inputField = document.getElementById('answerInput');
+        const feedbackIcon = document.getElementById('feedbackIcon');
+        const errorMsg = document.getElementById('errorMessage');
+        const finalNextBtn = document.getElementById('finalNextBtn');
+
+        // Clean up input: lowercase it and strip out all spaces
+        const processedAnswer = inputField.value.trim().toLowerCase().replace(/\s+/g, '');
+
+        // Matches "arthousecafe" no matter how it is capitalized or spaced
+        if (processedAnswer === 'arthousecafe') {
+            feedbackIcon.textContent = '✅';
+            errorMsg.classList.add('hidden');
+            inputField.style.borderColor = '#4a7c59';
+            inputField.disabled = true; // Locks the box
+            finalNextBtn.classList.remove('hidden'); // Shows next button
+        } else {
+            feedbackIcon.textContent = '❌';
+            errorMsg.classList.remove('hidden');
+            inputField.style.borderColor = '#d90429';
+        }
+    }
+
+   // Action to transition from Stage 2 into Stage 3
+function proceedToNextStage() {
+    document.getElementById('stage2').classList.add('hidden');
+    document.body.className = ''; 
+    document.body.classList.add('stage3-theme');
+    document.getElementById('stage3').classList.remove('hidden');
+    initCanvasEngine();
+}
+let canvas, ctx;
+let isDrawing = false;
+let currentColor = '#ff5376';
+let currentSize = 8;
+let isEraser = false;
+let paintingFinished = false;
+
+function initCanvasEngine() {
+    canvas = document.getElementById('paintCanvas');
+    ctx = canvas.getContext('2d');
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseout', stopDrawing);
+
+    const swatches = document.querySelectorAll('.color-swatch');
+    swatches.forEach(swatch => {
+        swatch.addEventListener('click', (e) => {
+            if (paintingFinished) return;
+            isEraser = false;
+            document.getElementById('eraserBtn').classList.remove('active');
+            swatches.forEach(s => s.classList.remove('active'));
+            e.target.classList.add('active');
+            currentColor = e.target.getAttribute('data-color');
+        });
+    });
+
+    document.getElementById('eraserBtn').addEventListener('click', () => {
+        if (paintingFinished) return;
+        isEraser = true;
+        swatches.forEach(s => s.classList.remove('active'));
+        document.getElementById('eraserBtn').classList.add('active');
+    });
+
+    document.getElementById('brushSize').addEventListener('input', (e) => {
+        currentSize = e.target.value;
+    });
+}
+
+function startDrawing(e) {
+    if (paintingFinished) return;
+    isDrawing = true;
+    ctx.beginPath();
+    const rect = canvas.getBoundingClientRect();
+    ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+}
+
+function draw(e) {
+    if (!isDrawing || paintingFinished) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const radius = canvas.width / 2;
+    const distanceFromCenter = Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+
+    if (distanceFromCenter <= radius) {
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = isEraser ? '#ffffff' : currentColor;
+        ctx.lineWidth = currentSize;
+        ctx.stroke();
+    } else {
+        ctx.beginPath();
+    }
+}
+
+function stopDrawing() { isDrawing = false; }
+function clearPlate() { if (!paintingFinished) ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+// Locks drawing, keeps layout visible, reveals custom message box
+function finishPainting() {
+    paintingFinished = true;
+    
+    // Hide tool sliders/buttons smoothly, display message layout
+    document.getElementById('paintControls').classList.add('hidden');
+    document.getElementById('sideMessageBox').classList.remove('hidden');
+    document.getElementById('stage3Title').textContent = "FIND THE HIDDEN CODE HEHEH";
+    
+    makePlateMovable();
+}
+
+function makePlateMovable() {
+    const plate = document.getElementById('plateWrapper');
+    plate.classList.add('movable');
+    
+    let isDraggingPlate = false;
+    let startX, startY;
+    let currentX = 0, currentY = 0;
+
+    plate.addEventListener('mousedown', (e) => {
+        isDraggingPlate = true;
+        startX = e.clientX - currentX;
+        startY = e.clientY - currentY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDraggingPlate) return;
+        currentX = e.clientX - startX;
+        currentY = e.clientY - startY;
+        plate.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+        if (Math.abs(currentX) > 60 || Math.abs(currentY) > 60) {
+            document.getElementById('clueUnlockBox').classList.remove('hidden');
+        }
+    });
+
+    window.addEventListener('mouseup', () => { isDraggingPlate = false; });
+
+    // Touch support (Mobile landscape interaction fallback)
+    plate.addEventListener('touchstart', (e) => {
+        isDraggingPlate = true;
+        const touch = e.touches[0];
+        startX = touch.clientX - currentX;
+        startY = touch.clientY - currentY;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+        if (!isDraggingPlate) return;
+        const touch = e.touches[0];
+        currentX = touch.clientX - startX;
+        currentY = touch.clientY - startY;
+        plate.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+        if (Math.abs(currentX) > 60 || Math.abs(currentY) > 60) {
+            document.getElementById('clueUnlockBox').classList.remove('hidden');
+        }
+    });
+
+    window.addEventListener('touchend', () => { isDraggingPlate = false; });
+}
+function checkClue() {
+    const codeVal = document.getElementById('clueInput').value.trim();
+    if (codeVal === '07') {
+        alert("Good job baby! Now wait for the next part and remember the number hehe muwah");
+    } else {
+        alert("Wrong answer... Try again..");
+    }
+}
+</script>
+</body>
+</html>
